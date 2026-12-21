@@ -46,8 +46,18 @@ test("the 3D model replaces the flat map and follows the chapters", async ({ pag
   await reachScene(page);
   await expect(marker(page)).toBeHidden();
 
-  for (const { status } of [...chapters, chapters[0]!]) {
-    await controls(page).getByRole("button", { name: status }).click();
+  // Jumps between chapters. Smooth scrolling would draw enough slow frames, on a computer
+  // without a graphics card, to bring the flat map back.
+  for (const [index, share] of [
+    [1, 0.35],
+    [3, 0.95],
+    [0, 0.05],
+  ] as const) {
+    await story(page).evaluate((element, share) => {
+      const { top, height } = element.getBoundingClientRect();
+      window.scrollTo(0, top + window.scrollY + (height - window.innerHeight) * share);
+    }, share);
+    const { status } = chapters[index]!;
     await expect(current(page)).toHaveText(status);
     await expect(sceneMarker(page)).toHaveText(status);
     await expect(sceneMarker(page).getByText(status)).toBeInViewport({ ratio: 0.99 });

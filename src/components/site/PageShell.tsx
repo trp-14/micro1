@@ -3,6 +3,7 @@ import type { MenuPage } from "@/content/site";
 import type { Language } from "@/i18n/languages";
 import { Footer } from "./Footer";
 import { Header, type HeaderTone } from "./Header";
+import { PageContent } from "./PageContent";
 import { SkipLink } from "./SkipLink";
 
 /** The frame around every standard page: skip link, header, main content and footer. */
@@ -21,9 +22,7 @@ export function PageShell({
     <>
       <SkipLink lang={lang} />
       <Header lang={lang} current={current} tone={tone} />
-      <main id="content" tabIndex={-1} className="outline-none">
-        {children}
-      </main>
+      <PageContent>{children}</PageContent>
       <Footer lang={lang} />
     </>
   );

@@ -73,6 +73,28 @@
   }
 }
 
+/*
+ * Moving between pages: the old and new content cross-fade, and the header stays where it is.
+ * Clicks go through to the new page while it fades in.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* The heading voice: wide, tight and evenly wrapped. */
 @utility type-heading {
   font-family: var(--font-heading);

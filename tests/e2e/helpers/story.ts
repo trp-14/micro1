@@ -59,7 +59,7 @@ export async function set3D(page: Page, quality: "good" | "slow" | "none") {
         if (wanted === "slow" && options?.failIfMajorPerformanceCaveat) return null;
         options = { ...options, failIfMajorPerformanceCaveat: false };
       }
-      return original.call(this, type, options);
+      return Reflect.apply(original, this, [type, options]);
     } as typeof original;
   }, quality);
 }

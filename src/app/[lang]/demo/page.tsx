@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DemoRequestPanel } from "@/components/demo/DemoRequestPanel";
 import { Logo } from "@/components/site/Logo";
+import { PageContent } from "@/components/site/PageContent";
 import { SkipLink } from "@/components/site/SkipLink";
 import { Columns } from "@/components/ui/Columns";
 import { Container } from "@/components/ui/Container";
@@ -31,7 +32,7 @@ export default async function DemoPage({ params }: PageProps<"/[lang]/demo">) {
         </Container>
       </header>
 
-      <main id="content" tabIndex={-1} className="outline-none">
+      <PageContent>
         <Container className="pt-10 pb-16 desktop:pt-16 desktop:pb-24">
           <Columns gap="wide">
             <div>
@@ -59,7 +60,7 @@ export default async function DemoPage({ params }: PageProps<"/[lang]/demo">) {
             </div>
           </Columns>
         </Container>
-      </main>
+      </PageContent>
     </div>
   );
 }
