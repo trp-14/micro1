@@ -10,6 +10,8 @@ const sizes = {
   section: "type-heading text-section",
   teaser: "type-heading text-teaser",
   article: "type-heading text-article",
+  form: "type-heading text-form",
+  success: "type-heading text-success-title",
   question: "text-question font-semibold",
   panel: "text-panel font-semibold font-stretch-[110%]",
   item: "text-item font-semibold",

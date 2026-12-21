@@ -6,6 +6,7 @@ export type MenuPage = "product" | "pricing" | "customer-story";
 type SiteContent = {
   skipToContent: string;
   homeLabel: string;
+  backToHome: string;
   menuLabel: string;
   openMenu: string;
   closeMenu: string;
@@ -21,6 +22,7 @@ export const siteContent: Record<Language, SiteContent> = {
   en: {
     skipToContent: "Skip to content",
     homeLabel: "Arus home",
+    backToHome: "Back to home",
     menuLabel: "Main",
     openMenu: "Menu",
     closeMenu: "Close",

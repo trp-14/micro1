@@ -122,7 +122,9 @@ export default function StyleguidePage() {
                 Compact
               </Button>
               <Button variant="payment">Approve payment</Button>
-              <Button variant="outline">Start again</Button>
+              <Button variant="outline" size="medium">
+                Start again
+              </Button>
             </div>
             <div className="mt-6 max-w-[24em]">
               <Button type="submit" size="field">

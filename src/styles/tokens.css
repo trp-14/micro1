@@ -24,7 +24,7 @@
   --color-success: #1c6a47;
 
   /* Secondary colors: each has one job in the design */
-  --color-muted-on-water: #3b5064; /* fictional note on Home */
+  --color-muted-on-water: #3b5064; /* fictional note on Home, concept note on Book a demo */
   --color-muted-on-ink: #b9d3e1; /* sample note on ink */
   --color-line-on-water: #8fb9cf; /* Book a demo agenda dividers */
   --color-step-idle: #8dbbd4; /* scroll story steps not reached yet */
@@ -67,6 +67,11 @@
   --text-article: clamp(1.625rem, 2.6vw, 2.25rem); /* 26 to 36px */
   --text-article--line-height: 1.15;
 
+  --text-success-title: 2.375rem; /* 38px */
+  --text-success-title--line-height: 1.12;
+  --text-form: 1.875rem; /* 30px */
+  --text-form--line-height: 1.2;
+
   /* Small headings */
   --text-question: 1.75rem; /* 28px */
   --text-question--line-height: 1.25;
@@ -98,4 +103,21 @@
   /* Motion */
   --ease-*: initial;
   --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-*: initial;
+  --animate-settle: settle 500ms var(--ease-standard); /* demo success */
+  --animate-sail: sail 900ms ease-in-out infinite alternate; /* demo sending */
+
+  @keyframes settle {
+    from {
+      opacity: 0.2;
+      translate: 24px;
+    }
+  }
+
+  /* Crosses its @container. 48px is the width of the moving bar. */
+  @keyframes sail {
+    to {
+      translate: calc(100cqi - 48px);
+    }
+  }
 }

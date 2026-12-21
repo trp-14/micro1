@@ -11,6 +11,7 @@ const variants = {
 
 const sizes = {
   compact: "px-5 py-2.5 text-small font-medium",
+  medium: "min-h-12 px-5 font-semibold",
   default: "px-7 py-[15px] font-semibold",
   large: "px-[30px] py-4 font-semibold",
   field: "min-h-14 w-full px-5 font-semibold",

@@ -9,6 +9,7 @@ const ratios = {
 const gaps = {
   default: "gap-8 desktop:gap-18",
   close: "gap-8 desktop:gap-12",
+  wide: "gap-10 desktop:gap-22",
 };
 
 const alignments = {
