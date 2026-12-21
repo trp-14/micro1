@@ -1,0 +1,13 @@
+.next/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+package-lock.json
+next-env.d.ts
+.claude/
+
+# Written by the owner or by Next.js, so left as they are
+ARUS_BUILD.md
+AGENTS.md
+design/

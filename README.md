@@ -1,0 +1,38 @@
+# Arus
+
+A marketing website for Arus, a fictional company that helps Indonesian businesses pay overseas suppliers. This is a solo portfolio project, not a real payment service.
+
+Built with Next.js 16, React 19, TypeScript and Tailwind CSS 4.
+
+## Run it
+
+You need Node.js 20.9 or newer.
+
+```bash
+npm install
+npx playwright install chromium
+npm run dev
+```
+
+Open http://localhost:3000. It redirects to `/en`.
+
+No settings are needed yet. When they are, copy `.env.example` to `.env.local` and fill in the values there.
+
+## Commands
+
+| Command             | What it does                                               |
+| ------------------- | ---------------------------------------------------------- |
+| `npm run dev`       | Starts the development server                              |
+| `npm run build`     | Builds the site for production                             |
+| `npm run start`     | Serves the production build                                |
+| `npm run lint`      | Checks code with ESLint and formatting with Prettier       |
+| `npm run format`    | Fixes formatting                                           |
+| `npm run typecheck` | Checks types                                               |
+| `npm run test`      | Runs unit tests                                            |
+| `npm run test:e2e`  | Runs browser tests on the production build, so build first |
+
+## Folders
+
+- `src/app/[lang]/`: pages, grouped by language
+- `src/i18n/`: published languages
+- `tests/e2e/`: browser tests
