@@ -28,6 +28,13 @@
   --color-muted-on-ink: #b9d3e1; /* sample note on ink */
   --color-line-on-water: #8fb9cf; /* Book a demo agenda dividers */
   --color-step-idle: #8dbbd4; /* scroll story steps not reached yet */
+  /* 3D story: the sides of the water and the three land levels */
+  --color-water-side: #a6cbe0;
+  --color-land-low-side: #cdb266; /* the low level's top is sand */
+  --color-land-mid: #f0d183;
+  --color-land-mid-side: #c5a654;
+  --color-land-high: #e9c46c;
+  --color-land-high-side: #b99643;
   --color-bar-track: #e6f1f7; /* behind the customer story bars */
   --color-error-surface: #fbe6f0; /* failed form message */
   --color-error-ink: #8a0b50; /* text on error-surface */
