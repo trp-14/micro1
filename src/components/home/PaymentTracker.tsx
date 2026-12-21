@@ -1,29 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { MapPlaces, PaymentMarker, RouteLine } from "@/components/map/MapParts";
 import { Container } from "@/components/ui/Container";
 import type { HomeContent } from "@/content/home";
-import { lastStage, pointAt, routePath, stops } from "@/lib/paymentRoute";
+import { lastStage, markerTransform, stops, trailClip } from "@/lib/paymentRoute";
 import { PaymentPlayer } from "./paymentPlayer";
-
-/*
- * The marker layer is as large as the map, so moving it by a percentage of its own
- * size puts the marker at that percentage of the map. No measuring, no resize handling.
- */
-function markerTransform(position: number) {
-  const { x, y } = pointAt(position);
-  return `translate(${x}%, ${y}%)`;
-}
-
-function trailClip(position: number) {
-  return `inset(0 ${100 - pointAt(position).x}% 0 0)`;
-}
 
 const finalPosition = stops[lastStage]!;
 const finalMarkerStyle = { transform: markerTransform(finalPosition) };
 const finalTrailStyle = { clipPath: trailClip(finalPosition) };
-
-const portClass = "absolute -m-2 size-4 rounded-full border-3 border-ink bg-white";
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -157,38 +143,16 @@ export function PaymentTracker({
         {children}
 
         <div ref={trailRef} className="absolute inset-0" style={finalTrailStyle}>
-          <svg viewBox="0 0 1200 420" preserveAspectRatio="none" className="size-full">
-            <path
-              d={routePath}
-              fill="none"
-              strokeWidth="5"
-              strokeLinecap="round"
-              vectorEffect="non-scaling-stroke"
-              className="stroke-route"
-            />
-          </svg>
+          <RouteLine />
         </div>
 
-        <div className={`${portClass} top-[71.4%] left-[10.83%]`} />
-        <div className={`${portClass} top-[33.3%] left-[90%]`} />
-        <div className="absolute top-[71.4%] left-[10.83%] translate-x-[34px] translate-y-[6px] font-bold font-stretch-[112%]">
-          {content.from}
-        </div>
-        <div className="absolute top-[33.3%] left-[90%] translate-x-[calc(-100%-4px)] translate-y-[58px] font-bold font-stretch-[112%] desktop:translate-x-[calc(-100%-22px)] desktop:translate-y-[10px]">
-          {content.to}
-        </div>
-
-        <div
+        <MapPlaces from={content.from} to={content.to} />
+        <PaymentMarker
           ref={markerRef}
-          data-testid="payment-marker"
-          className="pointer-events-none absolute inset-0"
+          testId="payment-marker"
+          status={stages[stage]!.name}
           style={finalMarkerStyle}
-        >
-          <div className="absolute -top-[13px] -left-[13px] size-[26px] rounded-full border-4 border-white bg-route" />
-          <div className="absolute top-0 left-0 -translate-x-1/2 translate-y-[calc(-100%-24px)] rounded-panel bg-route px-3 py-2 text-note leading-[1.2] font-semibold whitespace-nowrap text-white">
-            {stages[stage]!.name}
-          </div>
-        </div>
+        />
       </div>
 
       <div className="border-t-[1.5px] border-ink bg-white">

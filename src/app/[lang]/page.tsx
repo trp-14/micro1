@@ -2,6 +2,8 @@ import { ApprovalPanel } from "@/components/home/ApprovalPanel";
 import { Hero } from "@/components/home/Hero";
 import { OpenQuestions } from "@/components/home/OpenQuestions";
 import { PriceComparison } from "@/components/home/PriceComparison";
+import { MapBackdrop, RouteLine } from "@/components/map/MapParts";
+import { ScrollStory } from "@/components/scroll-story/ScrollStory";
 import { PageShell } from "@/components/site/PageShell";
 import { Columns } from "@/components/ui/Columns";
 import { Container } from "@/components/ui/Container";
@@ -21,9 +23,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <PageShell lang={lang}>
       <Hero lang={lang} content={content} />
 
-      {/* The scroll story goes here in Step 10. */}
+      <ScrollStory
+        content={content.scrollStory}
+        places={{ from: content.payment.from, to: content.payment.to }}
+        nextSection="open-questions"
+        backdrop={<MapBackdrop />}
+        route={<RouteLine />}
+      />
 
-      <OpenQuestions content={content.questions} />
+      <OpenQuestions id="open-questions" content={content.questions} />
 
       <Section id="price" tone="sand">
         <Container>

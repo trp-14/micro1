@@ -26,6 +26,18 @@
   line-gap-override: 0%;
 }
 
+/*
+ * When the scroll story pins and moves. Without it, the same markup is the still version.
+ * Keep the conditions the same as storyMedia in src/lib/scrollStory.ts.
+ */
+@custom-variant story {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 35rem) {
+    &:not([data-still], [data-still] *) {
+      @slot;
+    }
+  }
+}
+
 @layer base {
   body {
     background: var(--color-white);

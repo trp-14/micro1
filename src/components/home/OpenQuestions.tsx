@@ -4,9 +4,15 @@ import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 import type { HomeContent } from "@/content/home";
 
-export function OpenQuestions({ content }: { content: HomeContent["questions"] }) {
+export function OpenQuestions({
+  id,
+  content,
+}: {
+  id: string;
+  content: HomeContent["questions"];
+}) {
   return (
-    <Section>
+    <Section id={id}>
       <Container>
         <Heading level={2} size="section" className="max-w-[15em]">
           {content.heading}

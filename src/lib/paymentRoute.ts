@@ -46,3 +46,17 @@ export function pointAt(position: number): { x: number; y: number } {
     y: (along(1) / mapSize.height) * 100,
   };
 }
+
+/**
+ * Places the marker. Its layer is as large as the map, so moving the layer by a percentage
+ * of its own size puts the marker at that percentage of the map. No measuring needed.
+ */
+export function markerTransform(position: number): string {
+  const { x, y } = pointAt(position);
+  return `translate(${x}%, ${y}%)`;
+}
+
+/** Hides the part of the route that the payment has not reached. */
+export function trailClip(position: number): string {
+  return `inset(0 ${100 - pointAt(position).x}% 0 0)`;
+}

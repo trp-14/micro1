@@ -24,6 +24,33 @@ const en = {
       { name: "Paid out", time: "14:10", note: "Money is in their account" },
     ],
   },
+  scrollStory: {
+    label: "Follow one payment",
+    chaptersLabel: "Chapters",
+    skip: "Skip this story",
+    chapters: [
+      {
+        status: "Approved",
+        heading: "Two people approve it",
+        text: "The payment is above the limit, so it waits for a second person.",
+      },
+      {
+        status: "Rate held",
+        heading: "The rate is held",
+        text: "CNY 182,417 is confirmed before anything leaves the account.",
+      },
+      {
+        status: "Checked",
+        heading: "The details are checked",
+        text: "The supplier's name and account number are compared.",
+      },
+      {
+        status: "Paid out",
+        heading: "The supplier is paid",
+        text: "The money arrives at 14:10, with a receipt for both sides.",
+      },
+    ],
+  },
   questions: {
     heading: "Three questions your bank transfer leaves open",
     items: [

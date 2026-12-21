@@ -1,4 +1,4 @@
-import { MapShapes } from "@/components/map/MapShapes";
+import { MapBackdrop } from "@/components/map/MapParts";
 import { Button } from "@/components/ui/Button";
 import { Columns } from "@/components/ui/Columns";
 import { Container } from "@/components/ui/Container";
@@ -6,7 +6,6 @@ import { Heading } from "@/components/ui/Heading";
 import { TextLink } from "@/components/ui/TextLink";
 import type { HomeContent } from "@/content/home";
 import type { Language } from "@/i18n/languages";
-import { routePath } from "@/lib/paymentRoute";
 import { PaymentTracker } from "./PaymentTracker";
 
 export function Hero({ lang, content }: { lang: Language; content: HomeContent }) {
@@ -30,23 +29,7 @@ export function Hero({ lang, content }: { lang: Language; content: HomeContent }
       </Container>
 
       <PaymentTracker content={payment}>
-        {/* Taller than the map, so the northern coast rises behind the heading. */}
-        <svg
-          viewBox="0 -380 1200 800"
-          preserveAspectRatio="none"
-          className="absolute top-[-90.476%] left-0 h-[190.476%] w-full"
-        >
-          <MapShapes />
-          <path
-            d={routePath}
-            fill="none"
-            strokeWidth="2"
-            strokeDasharray="3 9"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            className="stroke-ink"
-          />
-        </svg>
+        <MapBackdrop />
       </PaymentTracker>
     </section>
   );
