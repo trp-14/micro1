@@ -36,7 +36,7 @@ export function RangeField({
   const text = formatValue(value);
 
   return (
-    <div>
+    <div className="@container">
       <label htmlFor={id} className="block font-semibold">
         {label}
       </label>
