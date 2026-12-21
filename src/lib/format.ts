@@ -10,3 +10,8 @@ export function formatMoney(
 ): string {
   return `${currency} ${Math.round(amount).toLocaleString(numberLocales[lang])}`;
 }
+
+/** Formats a plain number, for example "9.5". */
+export function formatNumber(value: number, lang: Language): string {
+  return value.toLocaleString(numberLocales[lang]);
+}
