@@ -12,6 +12,8 @@ const spacings = {
   default: "py-18 desktop:py-30",
   article: "py-18 desktop:py-26",
   closing: "py-22",
+  hero: "pt-10 pb-14 desktop:pt-16 desktop:pb-24",
+  heroShort: "pt-10 pb-14 desktop:pt-16 desktop:pb-22",
   none: "",
 };
 

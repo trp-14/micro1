@@ -21,6 +21,8 @@ const valueTones = {
   success: "text-success",
 };
 
+const valueSizes = { default: "", large: "text-[1.375rem]" };
+
 /** Wraps DataRow items, so screen readers hear a list of labels and values. */
 export function DataList({ children }: { children: ReactNode }) {
   return <dl>{children}</dl>;
@@ -32,16 +34,20 @@ export function DataRow({
   value,
   variant = "default",
   valueTone = "default",
+  valueSize = "default",
 }: {
   label: ReactNode;
   value: ReactNode;
   variant?: keyof typeof rows;
   valueTone?: keyof typeof valueTones;
+  valueSize?: keyof typeof valueSizes;
 }) {
   return (
     <div className={`flex justify-between gap-5 ${rows[variant]}`}>
       <dt className={labels[variant]}>{label}</dt>
-      <dd className={`text-right ${values[variant]} ${valueTones[valueTone]}`}>
+      <dd
+        className={`text-right ${values[variant]} ${valueTones[valueTone]} ${valueSizes[valueSize]}`}
+      >
         {value}
       </dd>
     </div>
