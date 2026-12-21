@@ -19,3 +19,8 @@ test("a language that is not published returns 404", async ({ request }) => {
   const response = await request.get("/fr");
   expect(response.status()).toBe(404);
 });
+
+test("the styleguide is not available in production", async ({ request }) => {
+  const response = await request.get("/styleguide");
+  expect(response.status()).toBe(404);
+});

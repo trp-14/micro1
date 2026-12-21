@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLanguage, languages } from "@/i18n/languages";
+import { archivo } from "../fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -20,7 +21,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!isLanguage(lang)) notFound();
 
   return (
-    <html lang={lang}>
+    <html lang={lang} className={archivo.variable}>
       <body>{children}</body>
     </html>
   );

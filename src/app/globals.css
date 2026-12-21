@@ -1,1 +1,71 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  /* Dark surfaces switch the ring to white with the on-dark utility below. */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring, var(--color-route));
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after,
+    ::details-content {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+/* The heading voice: wide, tight and evenly wrapped. */
+@utility type-heading {
+  font-weight: 600;
+  font-stretch: 114%;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* Magenta is invisible on magenta and too faint on ink, so the ring turns white. */
+@utility on-dark {
+  --focus-ring: var(--color-white);
+}
+
+@utility on-light {
+  --focus-ring: var(--color-route);
+}
+
+/* Height animation for native details. Browsers without support open instantly. */
+@utility faq-item {
+  interpolate-size: allow-keywords;
+
+  &::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 350ms var(--ease-standard),
+      content-visibility 350ms allow-discrete;
+  }
+
+  &[open]::details-content {
+    height: auto;
+  }
+}

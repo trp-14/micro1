@@ -1,0 +1,96 @@
+/*
+ * Every design token lives here. Tailwind turns each one into utilities:
+ * --color-ink gives bg-ink, text-ink and border-ink, --text-lead gives text-lead.
+ * Sizes are in rem so they follow the visitor's font size (1rem = 16px).
+ */
+@theme static {
+  /* Only our own colors exist, so an off-palette class does nothing. */
+  --color-*: initial;
+
+  /* Main colors */
+  --color-ink: #12283d;
+  --color-white: #ffffff;
+  --color-water: #dceef7;
+  --color-water-mid: #c8e3f1;
+  --color-water-deep: #afd5e9;
+  --color-sand: #f5df9b;
+  --color-route: #b3126b;
+  --color-route-dark: #a30f61;
+  --color-muted: #46596a;
+  --color-line: #c9dce6;
+  --color-line-strong: #a9cbdd;
+  --color-line-dark: #45607a;
+  --color-field: #5b7184;
+  --color-success: #1c6a47;
+
+  /* Secondary colors: each has one job in the design */
+  --color-muted-on-water: #3b5064; /* fictional note on Home */
+  --color-muted-on-ink: #b9d3e1; /* sample note on ink */
+  --color-line-on-water: #8fb9cf; /* Book a demo agenda dividers */
+  --color-step-idle: #8dbbd4; /* scroll story steps not reached yet */
+  --color-bar-track: #e6f1f7; /* behind the customer story bars */
+  --color-error-surface: #fbe6f0; /* failed form message */
+  --color-error-ink: #8a0b50; /* text on error-surface */
+
+  /* Type */
+  --font-*: initial;
+  --font-sans: var(--font-archivo), Arial, sans-serif;
+
+  --text-*: initial;
+  --text-note: 0.9375rem; /* 15px */
+  --text-small: 1rem; /* 16px */
+  --text-body: 1.125rem; /* 18px */
+  --text-lead: 1.3125rem; /* 21px */
+  --text-body--line-height: 1.55;
+
+  /* Page headings (h1) */
+  --text-home: clamp(2.5rem, 6.1vw, 5.375rem); /* 40 to 86px */
+  --text-home--line-height: 1.02;
+  --text-page: clamp(2.5rem, 5.8vw, 5.125rem); /* 40 to 82px */
+  --text-page--line-height: 1.03;
+  --text-campaign: clamp(2.5rem, 5vw, 4.5rem); /* 40 to 72px */
+  --text-campaign--line-height: 1.04;
+  --text-demo: clamp(2.375rem, 4.8vw, 4.25rem); /* 38 to 68px */
+  --text-demo--line-height: 1.04;
+
+  /* Section headings (h2) */
+  --text-closing: clamp(2.125rem, 4.6vw, 4rem); /* 34 to 64px */
+  --text-closing--line-height: 1.05;
+  --text-chapter: clamp(2.125rem, 4.4vw, 3.875rem); /* 34 to 62px */
+  --text-chapter--line-height: 1.05;
+  --text-section: clamp(2rem, 4vw, 3.375rem); /* 32 to 54px */
+  --text-section--line-height: 1.08;
+  --text-teaser: clamp(1.875rem, 3.6vw, 3rem); /* 30 to 48px */
+  --text-teaser--line-height: 1.14;
+  --text-article: clamp(1.625rem, 2.6vw, 2.25rem); /* 26 to 36px */
+  --text-article--line-height: 1.15;
+
+  /* Small headings */
+  --text-question: 1.75rem; /* 28px */
+  --text-question--line-height: 1.25;
+  --text-panel: 1.625rem; /* 26px */
+  --text-panel--line-height: 1.25;
+  --text-item: 1.5rem; /* 24px */
+  --text-item--line-height: 1.25;
+
+  /* Large changing numbers */
+  --text-amount: clamp(1.875rem, 3.4vw, 2.75rem); /* 30 to 44px */
+  --text-amount--line-height: 1.2;
+  --text-amount-small: 1.875rem; /* 30px */
+  --text-amount-small--line-height: 1.25;
+
+  /* Layout: phones up to 760px, desktop above */
+  --breakpoint-*: initial;
+  --breakpoint-desktop: 761px;
+  --container-*: initial;
+  --container-content: 82.5rem; /* 1240px of content plus 40px on each side */
+
+  /* Corners */
+  --radius-*: initial;
+  --radius-control: 6px; /* buttons and fields */
+  --radius-panel: 4px;
+
+  /* Motion */
+  --ease-*: initial;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
