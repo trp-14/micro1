@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "re
 import { Vector3, type PerspectiveCamera } from "three";
 import { createModel, markerHeight, portHeight } from "./createModel";
 import { ports } from "./shapes";
-import { aimCamera, placeBoard, placement, viewAt } from "./view";
+import { aimCamera, eyeDistance, placeBoard, placement, viewAt } from "./view";
 
 /** Frames slower than this, on average over a stretch of scrolling, end the scene. */
 const slowestFrame = 45;
@@ -19,21 +19,20 @@ export type RouteSceneProps = {
   places: { from: string; to: string };
   status: string;
   onReady: () => void;
-  onTooSlow: () => void;
+  /** The scene runs slowly, or the browser took the graphics card away. */
+  onUnusable: () => void;
 };
 
-type Labels = Record<
-  "jakarta" | "shenzhen" | "payment",
+type LabelRefs = Record<
+  "jakartaRef" | "shenzhenRef" | "paymentRef",
   RefObject<HTMLDivElement | null>
 >;
 
 /** The map as a paper model. City names and the status are HTML, so they stay sharp and face the visitor. */
 export function RouteScene({ places, status, ...scene }: RouteSceneProps) {
-  const labels: Labels = {
-    jakarta: useRef<HTMLDivElement>(null),
-    shenzhen: useRef<HTMLDivElement>(null),
-    payment: useRef<HTMLDivElement>(null),
-  };
+  const jakartaRef = useRef<HTMLDivElement>(null);
+  const shenzhenRef = useRef<HTMLDivElement>(null);
+  const paymentRef = useRef<HTMLDivElement>(null);
   const [isPhone] = useState(() => window.matchMedia("(max-width: 760px)").matches);
   const cityClass =
     "absolute top-0 left-0 origin-top-left text-[1.1875rem] leading-6 font-bold whitespace-nowrap font-stretch-[112%]";
@@ -48,24 +47,30 @@ export function RouteScene({ places, status, ...scene }: RouteSceneProps) {
         camera={{ manual: true }}
         resize={{ scroll: false }}
       >
-        <Model {...scene} labels={labels} />
+        <Model
+          {...scene}
+          jakartaRef={jakartaRef}
+          shenzhenRef={shenzhenRef}
+          paymentRef={paymentRef}
+        />
       </Canvas>
-      <div ref={labels.jakarta} className={cityClass}>
+      <div ref={jakartaRef} className={cityClass}>
         <span className="block -translate-x-full -translate-y-full pr-[18px] pb-1">
           {places.from}
         </span>
       </div>
-      <div ref={labels.shenzhen} className={cityClass}>
+      <div ref={shenzhenRef} className={cityClass}>
         <span className="block -translate-x-full -translate-y-full pr-[18px] pb-1">
           {places.to}
         </span>
       </div>
       <div
-        ref={labels.payment}
+        ref={paymentRef}
         data-testid="scene-marker"
         className="absolute top-0 left-0 origin-top-left"
       >
-        <div className="flex -translate-x-1/2 -translate-y-full flex-col items-center">
+        {/* On phones the status hangs left of its pole like a flag, clear of "Shenzhen". */}
+        <div className="flex -translate-x-[calc(100%-2px)] -translate-y-full flex-col items-end desktop:-translate-x-1/2 desktop:items-center">
           <div className="rounded-panel bg-route px-3.5 py-2.5 leading-[22px] font-semibold whitespace-nowrap text-white">
             {status}
           </div>
@@ -79,23 +84,29 @@ export function RouteScene({ places, status, ...scene }: RouteSceneProps) {
 function Model({
   positionRef,
   requestFrameRef,
-  labels,
+  jakartaRef,
+  shenzhenRef,
+  paymentRef,
   onReady,
-  onTooSlow,
-}: Omit<RouteSceneProps, "places" | "status"> & { labels: Labels }) {
+  onUnusable,
+}: Omit<RouteSceneProps, "places" | "status"> & LabelRefs) {
   const invalidate = useThree((state) => state.invalidate);
   const scene = useThree((state) => state.scene);
-  const [model] = useState(createModel);
+  const canvas = useThree((state) => state.gl.domElement);
+  const modelRef = useRef<ReturnType<typeof createModel>>(null);
   const isReadyRef = useRef(false);
   const timingRef = useRef({ previous: 0, total: 0, count: 0 });
 
   useLayoutEffect(() => {
+    const model = createModel();
+    modelRef.current = model;
     scene.add(model.board);
     return () => {
+      modelRef.current = null;
       scene.remove(model.board);
       model.dispose();
     };
-  }, [scene, model]);
+  }, [scene]);
 
   useEffect(() => {
     requestFrameRef.current = () => invalidate();
@@ -105,26 +116,36 @@ function Model({
     };
   }, [invalidate, requestFrameRef]);
 
+  useEffect(() => {
+    canvas.addEventListener("webglcontextlost", onUnusable);
+    return () => canvas.removeEventListener("webglcontextlost", onUnusable);
+  });
+
   useFrame(({ camera, size }) => {
+    const model = modelRef.current;
+    if (!model) return;
+    const { board } = model;
     const view = viewAt(positionRef.current);
     aimCamera(camera as PerspectiveCamera, size);
-    placeBoard(model.board.matrix, view, size);
-    model.board.matrixWorldNeedsUpdate = true;
+    placeBoard(board.matrix, view, size);
+    board.matrixWorldNeedsUpdate = true;
     const payment = model.movePayment(view.drawn);
 
-    // Labels follow the model, but never become too small to read.
     const zoom = placement(size).scale * view.zoom;
-    const labelScale = Math.min(Math.max(zoom, 0.8), 1.25);
     function placeLabel(label: HTMLDivElement | null, x: number, y: number, z: number) {
       if (!label) return;
-      const point = new Vector3(x, y, z).applyMatrix4(model.board.matrix).project(camera);
+      const point = new Vector3(x, y, z).applyMatrix4(board.matrix);
+      // Labels grow and shrink with the model, but never become too small to read.
+      const nearness = eyeDistance / (eyeDistance - point.z);
+      const labelScale = Math.min(Math.max(zoom * nearness, 0.8), 1.7);
+      point.project(camera);
       const left = ((point.x + 1) / 2) * size.width;
       const top = ((1 - point.y) / 2) * size.height;
       label.style.transform = `translate(${left}px, ${top}px) scale(${labelScale})`;
     }
-    placeLabel(labels.jakarta.current, ...ports.jakarta, portHeight + 40);
-    placeLabel(labels.shenzhen.current, ...ports.shenzhen, portHeight);
-    placeLabel(labels.payment.current, payment.x, payment.y, markerHeight);
+    placeLabel(jakartaRef.current, ...ports.jakarta, portHeight + 40);
+    placeLabel(shenzhenRef.current, ...ports.shenzhen, portHeight);
+    placeLabel(paymentRef.current, payment.x, payment.y, markerHeight);
 
     if (!isReadyRef.current) {
       isReadyRef.current = true;
@@ -141,7 +162,7 @@ function Model({
     timing.total += elapsed;
     timing.count++;
     if (timing.count < framesToJudge) return;
-    if (timing.total / timing.count > slowestFrame) onTooSlow();
+    if (timing.total / timing.count > slowestFrame) onUnusable();
     timing.total = 0;
     timing.count = 0;
   });

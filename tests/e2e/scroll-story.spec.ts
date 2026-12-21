@@ -1,43 +1,20 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import {
+  chapters,
+  controls,
+  current,
+  expectStillVersion,
+  marker,
+  pinnedTop,
+  reachStory,
+  set3D,
+  skipLink,
+  story,
+  watchLayoutShift,
+} from "./helpers/story";
 
-const chapters = [
-  { status: "Approved", heading: "Two people approve it" },
-  { status: "Rate held", heading: "The rate is held" },
-  { status: "Checked", heading: "The details are checked" },
-  { status: "Paid out", heading: "The supplier is paid" },
-];
-
-const story = (page: Page) => page.getByRole("region", { name: "Follow one payment" });
-const controls = (page: Page) => page.getByRole("group", { name: "Chapters" });
-const current = (page: Page) => controls(page).locator("[aria-current=step]");
-const marker = (page: Page) => page.getByTestId("story-marker");
-const skipLink = (page: Page) => page.getByRole("link", { name: "Skip this story" });
-
-/** Scrolls until the story has just pinned. */
-async function reachStory(page: Page) {
-  await story(page).evaluate((element) =>
-    window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY + 2),
-  );
-  await expect(current(page)).toHaveText("Approved");
-}
-
-/** How far the top of the pinned screen is from the top of the window. */
-const pinnedTop = (page: Page) =>
-  story(page).evaluate((element) =>
-    Math.round(element.firstElementChild!.firstElementChild!.getBoundingClientRect().top),
-  );
-
-async function expectStillVersion(page: Page) {
-  await story(page).scrollIntoViewIfNeeded();
-  await expect(controls(page)).toBeHidden();
-  await expect(skipLink(page)).toBeHidden();
-  await expect(marker(page)).toBeHidden();
-  for (const { heading } of chapters) {
-    const chapter = page.getByRole("listitem").filter({ hasText: heading });
-    await expect(chapter).toBeVisible();
-    await expect(chapter).toHaveCSS("opacity", "1");
-  }
-}
+// These tests use the flat map. The 3D model has its own file, scroll-story-3d.spec.ts.
+test.beforeEach(({ page }) => set3D(page, "slow"));
 
 test("the mouse wheel moves the payment forward and back while pinned", async ({
   page,
@@ -138,23 +115,14 @@ test("screen readers get all four chapters in order", async ({ page }) => {
 });
 
 test("nothing shifts while the story loads and plays", async ({ page }) => {
-  await page.addInitScript(() => {
-    const store = window as unknown as { shift: number };
-    store.shift = 0;
-    new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) {
-        store.shift += (entry as PerformanceEntry & { value: number }).value;
-      }
-    }).observe({ type: "layout-shift", buffered: true });
-  });
+  const layoutShift = await watchLayoutShift(page);
   await page.goto("/en");
   await page.mouse.move(640, 400);
   for (let turn = 0; turn < 40; turn++) {
     await page.mouse.wheel(0, 120);
     await page.waitForTimeout(30);
   }
-  const shift = await page.evaluate(() => (window as unknown as { shift: number }).shift);
-  expect(shift).toBeLessThan(0.01);
+  expect(await layoutShift()).toBeLessThan(0.01);
 });
 
 test("the scroll code loads only near the story", async ({ page }) => {

@@ -42,7 +42,7 @@ export function viewAt(position: number): View {
 export type Size = { width: number; height: number };
 
 /** The design's distance between the eye and the screen, in pixels. */
-const eyeDistance = 1500;
+export const eyeDistance = 1500;
 
 /** Where the model sits on the screen, and how large it is compared with the design. */
 export function placement({ width, height }: Size) {

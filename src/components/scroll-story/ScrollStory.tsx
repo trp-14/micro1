@@ -1,12 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ComponentType,
+  type ReactNode,
+} from "react";
 import { MapPlaces, PaymentMarker } from "@/components/map/MapParts";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import type { HomeContent } from "@/content/home";
+import { check3D } from "@/lib/check3D";
 import { markerTransform, trailClip } from "@/lib/paymentRoute";
 import { chapterStops, routePositionAt, storyMedia } from "@/lib/scrollStory";
+import type { RouteSceneProps } from "./scene/RouteScene";
+import { SceneBoundary } from "./SceneBoundary";
 
 const startMarkerStyle = { transform: markerTransform(0) };
 
@@ -24,6 +34,9 @@ function watchDataSaving(onChange: () => void) {
  * Jakarta to Shenzhen. The still version, a finished map above all four chapters, is what
  * the plain classes describe. The `story:` classes turn it into the pinned version, so the
  * right one is in place before any script runs and nothing shifts.
+ *
+ * The pinned version starts with the flat map. The 3D model replaces it once it has drawn
+ * its first frame, and the flat map returns if the model fails or runs slowly.
  */
 export function ScrollStory({
   content,
@@ -42,17 +55,26 @@ export function ScrollStory({
 }) {
   const { chapters } = content;
   const [chapter, setChapter] = useState(0);
-  const [hasFailed, setHasFailed] = useState(false);
+  const [cannotPlay, setCannotPlay] = useState(false);
+  const [Scene, setScene] = useState<ComponentType<RouteSceneProps> | null>(null);
+  const [isSceneReady, setIsSceneReady] = useState(false);
   const isSavingData = useSyncExternalStore(
     watchDataSaving,
     () => connection()?.saveData === true,
     () => false,
   );
-  const isStill = hasFailed || isSavingData;
+  const isStill = cannotPlay || isSavingData;
 
   const trackRef = useRef<HTMLDivElement>(null);
   const trailRef = useRef<HTMLDivElement>(null);
   const markerRef = useRef<HTMLDivElement>(null);
+  const positionRef = useRef(0);
+  const requestFrameRef = useRef<(() => void) | null>(null);
+
+  function showFlatMap() {
+    setScene(null);
+    setIsSceneReady(false);
+  }
 
   useEffect(() => {
     const track = trackRef.current;
@@ -70,15 +92,32 @@ export function ScrollStory({
       marker!.style.transform = markerTransform(routePosition);
       trail!.style.clipPath = trailClip(routePosition);
       setChapter(Math.round(position));
+      positionRef.current = position;
+      requestFrameRef.current?.();
+    }
+
+    async function loadScene(thisRun: number) {
+      try {
+        const { RouteScene } = await import("./scene/RouteScene");
+        if (thisRun === run) setScene(() => RouteScene);
+      } catch {
+        // The flat map is already there and keeps working.
+      }
     }
 
     async function start() {
       const thisRun = run;
+      const quality = check3D();
+      if (quality === "none") {
+        setCannotPlay(true);
+        return;
+      }
+      if (quality === "good") void loadScene(thisRun);
       try {
         const { playOnScroll } = await import("./playOnScroll");
         if (thisRun === run) release = playOnScroll(track!, show);
       } catch {
-        if (thisRun === run) setHasFailed(true);
+        if (thisRun === run) setCannotPlay(true);
       }
     }
 
@@ -97,6 +136,8 @@ export function ScrollStory({
       observer.disconnect();
       release?.();
       release = undefined;
+      setScene(null);
+      setIsSceneReady(false);
       // Back to the finished route that the still version shows.
       trail!.style.clipPath = "";
     }
@@ -123,12 +164,34 @@ export function ScrollStory({
   }
 
   return (
-    <section aria-label={content.label} data-still={isStill || undefined}>
+    <section
+      aria-label={content.label}
+      data-still={isStill || undefined}
+      data-scene={isSceneReady || undefined}
+      className="group/story"
+    >
       <div ref={trackRef} className="story:h-[300svh] desktop:story:h-[400svh]">
         <div className="bg-water story:sticky story:top-0 story:flex story:h-svh story:flex-col story:overflow-hidden">
+          {Scene && !isStill && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-0 transition-opacity duration-300 group-data-scene/story:opacity-100"
+            >
+              <SceneBoundary onError={showFlatMap}>
+                <Scene
+                  positionRef={positionRef}
+                  requestFrameRef={requestFrameRef}
+                  places={places}
+                  status={chapters[chapter]!.status}
+                  onReady={() => setIsSceneReady(true)}
+                  onUnusable={showFlatMap}
+                />
+              </SceneBoundary>
+            </div>
+          )}
           <div
             aria-hidden="true"
-            className="relative h-55 overflow-hidden desktop:h-95 story:h-auto story:min-h-0 story:flex-1 story:overflow-visible"
+            className="relative h-55 overflow-hidden transition-[opacity,visibility] duration-300 group-data-scene/story:invisible group-data-scene/story:opacity-0 desktop:h-95 story:h-auto story:min-h-0 story:flex-1 story:overflow-visible"
           >
             {backdrop}
             {/* Shows only the start of the route until scrolling draws the rest. */}
@@ -174,8 +237,8 @@ export function ScrollStory({
             </Container>
           </div>
 
-          <div className="hidden border-t-[1.5px] border-ink bg-white story:relative story:block">
-            <Container className="flex flex-wrap items-end justify-between gap-x-8 gap-y-1 pt-5 pb-3 desktop:pb-5">
+          <div className="hidden border-t-[1.5px] border-ink bg-white transition-[background-color,border-color] duration-300 group-data-scene/story:border-transparent group-data-scene/story:bg-transparent story:relative story:block">
+            <Container className="flex flex-wrap items-end justify-between gap-x-8 gap-y-1 pt-5 pb-3 group-data-scene/story:-translate-y-3 desktop:pb-5 desktop:group-data-scene/story:-translate-y-8">
               <div
                 role="group"
                 aria-label={content.chaptersLabel}
