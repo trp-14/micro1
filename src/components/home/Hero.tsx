@@ -1,3 +1,4 @@
+import { MapShapes } from "@/components/map/MapShapes";
 import { Button } from "@/components/ui/Button";
 import { Columns } from "@/components/ui/Columns";
 import { Container } from "@/components/ui/Container";
@@ -5,11 +6,11 @@ import { Heading } from "@/components/ui/Heading";
 import { TextLink } from "@/components/ui/TextLink";
 import type { HomeContent } from "@/content/home";
 import type { Language } from "@/i18n/languages";
-import { PaymentMap } from "./PaymentMap";
+import { routePath } from "@/lib/paymentRoute";
+import { PaymentTracker } from "./PaymentTracker";
 
 export function Hero({ lang, content }: { lang: Language; content: HomeContent }) {
   const { hero, payment } = content;
-  const finalStage = payment.stages.length - 1;
 
   return (
     <section className="overflow-hidden bg-water">
@@ -28,33 +29,25 @@ export function Hero({ lang, content }: { lang: Language; content: HomeContent }
         </Columns>
       </Container>
 
-      <PaymentMap content={payment} />
-
-      <div className="border-t-[1.5px] border-ink bg-white">
-        <Container className="pt-6 pb-8">
-          <p className="mb-3 flex min-h-11 items-center text-small">
-            <span>
-              {payment.sampleLabel} <strong>{payment.sampleAmount}</strong>{" "}
-              {payment.sampleRest}
-            </span>
-          </p>
-          <ol className="grid grid-cols-1 desktop:grid-cols-4 desktop:gap-5">
-            {payment.stages.map((stage, index) => (
-              <li key={stage.name} className="flex flex-col pb-3.5">
-                <span className="mb-3.5 block h-1 bg-route" />
-                <span
-                  className={`text-medium leading-[1.55] font-semibold font-stretch-[108%] ${index === finalStage ? "text-route-dark" : ""}`}
-                >
-                  {stage.name}
-                </span>
-                <span className="text-small text-muted">
-                  {stage.time}. {stage.note}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </div>
+      <PaymentTracker content={payment}>
+        {/* Taller than the map, so the northern coast rises behind the heading. */}
+        <svg
+          viewBox="0 -380 1200 800"
+          preserveAspectRatio="none"
+          className="absolute top-[-90.476%] left-0 h-[190.476%] w-full"
+        >
+          <MapShapes />
+          <path
+            d={routePath}
+            fill="none"
+            strokeWidth="2"
+            strokeDasharray="3 9"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+            className="stroke-ink"
+          />
+        </svg>
+      </PaymentTracker>
     </section>
   );
 }

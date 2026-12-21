@@ -6,4 +6,6 @@ export const archivo = Archivo({
   axes: ["wdth"],
   variable: "--font-archivo",
   display: "swap",
+  // globals.css has our own stand-ins, because wide headings need a different one.
+  adjustFontFallback: false,
 });

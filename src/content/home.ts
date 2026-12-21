@@ -14,7 +14,9 @@ const en = {
     to: "Shenzhen",
     sampleLabel: "Sample payment:",
     sampleAmount: "IDR 412,500,000",
-    sampleRest: "to a parts supplier. Pick a step to move it.",
+    sampleRest: "to a parts supplier.",
+    sampleHint: "Pick a step to move it.",
+    replay: "Replay the payment",
     stages: [
       { name: "Sent", time: "09:02", note: "Two people approved it" },
       { name: "Rate locked", time: "09:03", note: "CNY 182,417 confirmed" },

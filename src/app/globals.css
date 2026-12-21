@@ -1,6 +1,31 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 
+/*
+ * Stand-ins shown until Archivo has loaded. They stretch Arial to the size of Archivo,
+ * so lines break in the same places and nothing jumps when the real font arrives.
+ * size-adjust is Archivo's text width divided by Arial's.
+ */
+@font-face {
+  font-family: "Arus Text Fallback";
+  src: local("Arial");
+  size-adjust: 98.7%;
+  ascent-override: 88.96%;
+  descent-override: 21.28%;
+  line-gap-override: 0%;
+}
+
+/* Headings use Archivo at 114% width, measured against Arial Bold. */
+@font-face {
+  font-family: "Arus Heading Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600;
+  size-adjust: 110.2%;
+  ascent-override: 79.67%;
+  descent-override: 19.06%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   body {
     background: var(--color-white);
@@ -38,6 +63,7 @@
 
 /* The heading voice: wide, tight and evenly wrapped. */
 @utility type-heading {
+  font-family: var(--font-heading);
   font-weight: 600;
   font-stretch: 114%;
   letter-spacing: -0.025em;

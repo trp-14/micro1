@@ -1,7 +1,4 @@
-/** The payment route from Jakarta to Shenzhen, in the map's 1200 by 420 space. */
-export const routePath = "M130 300C330 90 520 380 700 230S1000 60 1080 140";
-
-/** The land and shallow water of the flat map. Place it inside an svg. */
+/** The land and shallow water of the flat map. Place it inside an svg that uses the map's 1200 by 420 space. */
 export function MapShapes() {
   return (
     <>

@@ -34,7 +34,8 @@
 
   /* Type */
   --font-*: initial;
-  --font-sans: var(--font-archivo), Arial, sans-serif;
+  --font-sans: var(--font-archivo), "Arus Text Fallback", Arial, sans-serif;
+  --font-heading: var(--font-archivo), "Arus Heading Fallback", Arial, sans-serif;
 
   --text-*: initial;
   --text-note: 0.9375rem; /* 15px */
