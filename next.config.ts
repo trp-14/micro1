@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
+import { defaultLanguage } from "./src/i18n/languages";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +9,10 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    // Temporary, so browsers do not remember it if the default language changes.
+    return [{ source: "/", destination: `/${defaultLanguage}`, permanent: false }];
   },
 };
 
