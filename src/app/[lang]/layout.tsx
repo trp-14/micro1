@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { isLanguage, languages } from "@/i18n/languages";
+import { languages } from "@/i18n/languages";
+import { readLanguage } from "@/i18n/readLanguage";
 import { archivo } from "../fonts";
 import "../globals.css";
 
@@ -17,8 +17,7 @@ export function generateStaticParams() {
 }
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
-  const { lang } = await params;
-  if (!isLanguage(lang)) notFound();
+  const lang = await readLanguage(params);
 
   return (
     <html lang={lang} className={archivo.variable}>

@@ -11,6 +11,7 @@ const tones = {
 const spacings = {
   default: "py-18 desktop:py-30",
   article: "py-18 desktop:py-26",
+  closing: "py-22",
   none: "",
 };
 
