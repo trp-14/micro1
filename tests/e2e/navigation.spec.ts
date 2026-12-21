@@ -100,7 +100,10 @@ test.describe("without JavaScript", () => {
   test("the phone menu links are always shown", async ({ page }) => {
     await page.goto("/en");
     await expect(page.getByRole("button", { name: "Menu" })).toBeHidden();
-    await page.getByRole("link", { name: "Pricing" }).click();
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Pricing" })
+      .click();
     await expect(page).toHaveURL("/en/pricing");
   });
 });

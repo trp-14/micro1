@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
+import { Columns } from "@/components/ui/Columns";
 import { Container } from "@/components/ui/Container";
 import { DataList, DataRow } from "@/components/ui/DataRow";
 import { DataTable } from "@/components/ui/DataTable";
@@ -132,6 +133,13 @@ export default function StyleguidePage() {
 
           <Example title="TextLink">
             <TextLink href="#">See pricing</TextLink>
+          </Example>
+
+          <Example title="Columns">
+            <Columns ratio="narrowWide">
+              <p className="border-t border-line-strong pt-4">Narrow column</p>
+              <p className="border-t border-line-strong pt-4">Wide column</p>
+            </Columns>
           </Example>
 
           <Example title="RangeField">

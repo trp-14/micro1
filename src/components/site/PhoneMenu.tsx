@@ -54,9 +54,10 @@ export function PhoneMenu({
         id={menuId}
         className={`grid basis-full transition-[grid-template-rows] duration-350 ease-standard desktop:hidden noscript:grid-rows-[1fr] ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
       >
+        {/* Links show at once when opening, so Tab reaches them, and hide after closing. */}
         <nav
           aria-label={label}
-          className={`flex min-h-0 flex-col overflow-hidden text-[1.375rem] font-semibold transition-[visibility] duration-350 noscript:visible ${isOpen ? "visible" : "invisible"}`}
+          className={`flex min-h-0 flex-col overflow-hidden text-[1.375rem] font-semibold noscript:visible ${isOpen ? "visible" : "invisible transition-[visibility] duration-350"}`}
         >
           {links.map((link) => (
             <Link

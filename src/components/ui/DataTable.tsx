@@ -34,12 +34,15 @@ export function DataTable({
   columns,
   rows,
   variant = "list",
+  emphasizeLastRow = false,
 }: {
   /** Says what the table shows. Read by screen readers, not displayed. */
   caption: string;
   columns: DataTableColumn[];
   rows: ReactNode[][];
   variant?: keyof typeof variants;
+  /** Makes the last row stand out as the result. */
+  emphasizeLastRow?: boolean;
 }) {
   const style = variants[variant];
   const align = (index: number) =>
@@ -64,7 +67,9 @@ export function DataTable({
           ))}
         </tr>
       </thead>
-      <tbody className="[&>tr:last-child>*]:border-b-0">
+      <tbody
+        className={`[&>tr:last-child>*]:border-b-0 ${emphasizeLastRow ? "[&>tr:last-child>*]:py-5 [&>tr:last-child>td]:font-bold [&>tr:last-child>th]:font-semibold" : ""}`}
+      >
         {rows.map(([name, ...cells], rowIndex) => (
           <tr key={rowIndex}>
             <th

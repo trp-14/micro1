@@ -1,6 +1,6 @@
 # Design system
 
-The shared parts of the Arus site: one token file and ten components. To see them all, run `npm run dev` and open http://localhost:3000/styleguide. In production that address returns a 404.
+The shared parts of the Arus site: one token file and eleven components. To see them all, run `npm run dev` and open http://localhost:3000/styleguide. In production that address returns a 404.
 
 ## Tokens
 
@@ -20,6 +20,7 @@ They are in `src/components/ui/`.
 | `Button`               | The main action in a section. Add `href` to link. | Links inside text or secondary links: use `TextLink` |
 | `TextLink`             | A secondary link that stands alone                | Links inside a sentence: use a plain `Link`          |
 | `Container`            | Centering content and setting the side padding    | Limiting the width of text: set `max-w-[..em]` on it |
+| `Columns`              | Two columns that become one on phones             | Three or more items: write a grid                    |
 | `Section`              | A full-width band of color                        | Boxes inside a section: use `Panel`                  |
 | `Heading`              | Every heading                                     | Large numbers, because they are not headings         |
 | `Panel`                | A white surface on a colored section              | White sections, where it would not be visible        |
