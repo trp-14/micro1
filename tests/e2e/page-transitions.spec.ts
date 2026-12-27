@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { tabToLink } from "./helpers/browsers";
 
 type Store = { transitions: number; durations: number[] };
 
@@ -18,7 +19,9 @@ async function watchTransitions(page: Page) {
           const { effect } = animation;
           if (!(effect instanceof KeyframeEffect)) continue;
           if (!effect.pseudoElement?.startsWith("::view-transition")) continue;
-          store.durations.push(Number(effect.getComputedTiming().endTime));
+          const duration = Number(effect.getComputedTiming().endTime);
+          // React hides the page's snapshot with animations of 0ms, which nobody can see.
+          if (duration > 0) store.durations.push(duration);
         }
       });
       return transition;
@@ -46,8 +49,7 @@ async function expectNormalNavigation(page: Page) {
   await expect(page).toHaveURL("/en/pricing");
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   await expect.poll(() => scrollTop(page)).toBe(0);
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await tabToLink(page, page.getByRole("link", { name: "Skip to content" }));
 
   await page.goBack();
   await expect(page).toHaveURL("/en");
@@ -68,13 +70,24 @@ test("pages cross-fade within 250ms, and navigation works as usual", async ({ pa
 
 test("the header stays in place during the fade", async ({ page }) => {
   await page.goto("/en/product");
-  const logo = page.getByRole("link", { name: "Arus home" });
-  const before = await logo.boundingBox();
+  // Looks at every frame from inside the page, so no moment is missed.
+  await page.evaluate(() => {
+    const places = new Set<string>();
+    (window as unknown as { places: Set<string> }).places = places;
+    (function look() {
+      const box = document.querySelector("header a")?.getBoundingClientRect();
+      places.add(box ? [box.x, box.y, box.width, box.height].join(" ") : "missing");
+      requestAnimationFrame(look);
+    })();
+  });
   await menuLink(page, "Pricing").click();
-  for (let look = 0; look < 6; look++) {
-    expect(await logo.boundingBox()).toEqual(before);
-    await page.waitForTimeout(40);
-  }
+  await expect(page).toHaveURL("/en/pricing");
+  await page.waitForTimeout(400);
+  const places = await page.evaluate(() => [
+    ...(window as unknown as { places: Set<string> }).places,
+  ]);
+  expect(places).toHaveLength(1);
+  expect(places).not.toContain("missing");
 });
 
 test("a second link works while the first page is still fading in", async ({ page }) => {

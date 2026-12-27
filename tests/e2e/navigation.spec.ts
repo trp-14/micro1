@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { tabToLink } from "./helpers/browsers";
 
 const menuPages = [
   { name: "Product", path: "/en/product" },
@@ -28,9 +29,8 @@ test.describe("desktop header", () => {
     page,
   }) => {
     await page.goto("/en");
-    await page.keyboard.press("Tab");
     const skipLink = page.getByRole("link", { name: "Skip to content" });
-    await expect(skipLink).toBeFocused();
+    await tabToLink(page, skipLink);
     await expect(skipLink).toBeInViewport();
 
     await page.keyboard.press("Enter");
@@ -85,8 +85,7 @@ test.describe("phone menu", () => {
 
     await openButton(page).focus();
     await page.keyboard.press("Enter");
-    await page.keyboard.press("Tab");
-    await expect(productLink(page)).toBeFocused();
+    await tabToLink(page, productLink(page));
 
     await page.keyboard.press("Escape");
     await expect(openButton(page)).toBeFocused();

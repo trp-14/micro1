@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { needsLayoutShiftReports } from "./helpers/browsers";
 import {
   chapters,
   controls,
@@ -76,7 +77,8 @@ test("the skip link goes to the next section, and Tab continues from there", asy
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
 
-  test("swiping moves the payment while pinned", async ({ page }) => {
+  test("swiping moves the payment while pinned", async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "Only Chromium can imitate a real swipe");
     await page.goto("/en");
     await reachStory(page);
     const client = await page.context().newCDPSession(page);
@@ -114,7 +116,8 @@ test("screen readers get all four chapters in order", async ({ page }) => {
   );
 });
 
-test("nothing shifts while the story loads and plays", async ({ page }) => {
+test("nothing shifts while the story loads and plays", async ({ page, browserName }) => {
+  needsLayoutShiftReports(browserName);
   const layoutShift = await watchLayoutShift(page);
   await page.goto("/en");
   await page.mouse.move(640, 400);

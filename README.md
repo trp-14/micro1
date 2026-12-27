@@ -10,7 +10,7 @@ You need Node.js 20.9 or newer.
 
 ```bash
 npm install
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run dev
 ```
 
@@ -30,6 +30,8 @@ No settings are needed for development. Before publishing, set `NEXT_PUBLIC_SITE
 | `npm run typecheck` | Checks types                                               |
 | `npm run test`      | Runs unit tests                                            |
 | `npm run test:e2e`  | Runs browser tests on the production build, so build first |
+
+The browser tests run in Chromium, Firefox and WebKit, the engine of Safari. To use only one, add `-- --project=chromium --no-deps`.
 
 ## Folders
 

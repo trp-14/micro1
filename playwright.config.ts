@@ -2,6 +2,13 @@ import { defineConfig, devices } from "@playwright/test";
 
 const port = 3100;
 
+const browsers = [
+  { name: "chromium", device: "Desktop Chrome" },
+  { name: "firefox", device: "Desktop Firefox" },
+  // The engine of Safari.
+  { name: "webkit", device: "Desktop Safari" },
+];
+
 // Tests run against the production build, so run `npm run build` first.
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -12,20 +19,19 @@ export default defineConfig({
     baseURL: `http://localhost:${port}`,
     trace: "retain-on-failure",
   },
-  // Firefox and WebKit are added in Step 19.
   projects: [
-    {
-      name: "chromium",
+    ...browsers.map(({ name, device }) => ({
+      name,
       testIgnore: "**/scroll-story-3d.spec.ts",
-      use: { ...devices["Desktop Chrome"] },
-    },
-    // Runs last and alone, because drawing 3D without a graphics card keeps a computer busy.
-    {
-      name: "chromium-3d",
+      use: { ...devices[device] },
+    })),
+    // Run last, because drawing 3D without a graphics card keeps a computer busy.
+    ...browsers.map(({ name, device }) => ({
+      name: `${name}-3d`,
       testMatch: "**/scroll-story-3d.spec.ts",
-      dependencies: ["chromium"],
-      use: { ...devices["Desktop Chrome"] },
-    },
+      dependencies: browsers.map((browser) => browser.name),
+      use: { ...devices[device] },
+    })),
   ],
   webServer: {
     command: `npm run start -- --port ${port}`,

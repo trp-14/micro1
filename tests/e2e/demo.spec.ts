@@ -155,9 +155,17 @@ for (const width of [320, 360, 390, 768, 1024, 1440, 1920]) {
 
     await nameField(page).fill("A".repeat(100));
     await emailField(page).fill("rina@example.com");
+    // Holds the answer back, so the sending state lasts until it has been checked.
+    let release = () => {};
+    const released = new Promise<void>((resolve) => (release = resolve));
+    await page.route("**/en/demo", async (route) => {
+      if (isFormPost(route.request())) await released;
+      await route.continue();
+    });
     await submitButton(page).click();
     await expect(page.getByText("Sending your request")).toBeInViewport();
     await expectToFit();
+    release();
     await expect(page.getByRole("heading", { name: /^Demo requested/ })).toBeInViewport();
     await expectToFit();
   });

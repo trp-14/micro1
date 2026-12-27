@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { needsLayoutShiftReports } from "./helpers/browsers";
 
 const stage = (page: Page, name: string) =>
   page.getByRole("listitem").getByRole("button", { name: new RegExp(`^${name}`) });
@@ -6,6 +7,10 @@ const marker = (page: Page) => page.getByTestId("payment-marker");
 const transform = (page: Page) =>
   marker(page).evaluate((element) => element.style.transform);
 const announcement = (page: Page) => page.locator("ol + [aria-live=polite]");
+
+/** The first play begins once the page can react to clicks. */
+const waitForStart = (page: Page) =>
+  expect(stage(page, "Sent")).toHaveAttribute("aria-current", "step");
 
 test("plays once from Sent to Paid out, without speaking", async ({ page }) => {
   await page.goto("/en");
@@ -22,6 +27,7 @@ test("plays once from Sent to Paid out, without speaking", async ({ page }) => {
 
 test("choosing a stage moves the payment there and says so", async ({ page }) => {
   await page.goto("/en");
+  await waitForStart(page);
   await stage(page, "Rate locked").click();
   await expect(stage(page, "Rate locked")).toHaveAttribute("aria-current", "step");
   await expect(marker(page)).toHaveText("Rate locked");
@@ -36,6 +42,7 @@ test("choosing a stage moves the payment there and says so", async ({ page }) =>
 
 test("replay starts again from Sent", async ({ page }) => {
   await page.goto("/en");
+  await waitForStart(page);
   await stage(page, "Paid out").click();
   await expect(stage(page, "Paid out")).toHaveAttribute("aria-current", "step");
   await page.getByRole("button", { name: "Replay the payment" }).click();
@@ -82,7 +89,9 @@ test("waits while the tab is hidden", async ({ page }) => {
 
 test("nothing shifts while it plays, even when the font arrives late", async ({
   page,
+  browserName,
 }) => {
+  needsLayoutShiftReports(browserName);
   await page.route(/\.woff2/, async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
     await route.continue();
