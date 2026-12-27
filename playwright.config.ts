@@ -9,10 +9,9 @@ const browsers = [
   { name: "webkit", device: "Desktop Safari" },
 ];
 
-// Lets each browser draw 3D without a graphics card. WebKit does so by itself.
+// Lets Chromium draw 3D without a graphics card. Other browsers do not know this option.
 const software3D: Record<string, LaunchOptions> = {
   chromium: { args: ["--enable-unsafe-swiftshader"] },
-  firefox: { firefoxUserPrefs: { "webgl.force-enabled": true } },
 };
 
 // Tests run against the production build, so run `npm run build` first.

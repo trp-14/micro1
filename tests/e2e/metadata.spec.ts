@@ -44,6 +44,21 @@ test("every page has its own title and description, and names its translations",
   expect(descriptions.size).toBe(addresses.length);
 });
 
+test("every page has a tab icon and an icon for phones", async ({ page, request }) => {
+  for (const address of addresses) {
+    await page.goto(address);
+    for (const [selector, type] of [
+      ["[rel=icon]", "image/svg+xml"],
+      ["[rel=apple-touch-icon]", "image/png"],
+    ] as const) {
+      const href = await page.locator(`head link${selector}`).getAttribute("href");
+      const response = await request.get(href!);
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toBe(type);
+    }
+  }
+});
+
 test("each language has a share image", async ({ request }) => {
   for (const lang of languages) {
     const response = await request.get(`/${lang}/share-image.png`);
