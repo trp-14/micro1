@@ -11,6 +11,18 @@ export async function tabToLink(page: Page, link: Locator) {
   await expect(link).toBeFocused();
 }
 
+/**
+ * For tests that really draw in 3D. Firefox on Linux may have no WebGL without a graphics
+ * card, so there they are skipped. Other browsers must always be able to draw.
+ */
+export async function needsWebGL(page: Page, browserName: string) {
+  if (browserName !== "firefox") return;
+  const canDraw = await page.evaluate(
+    () => document.createElement("canvas").getContext("webgl2") !== null,
+  );
+  test.skip(!canDraw, "This Firefox has no WebGL");
+}
+
 /** Only Chromium reports layout shifts. Elsewhere, a test that counts them would always pass. */
 export function needsLayoutShiftReports(browserName: string) {
   test.skip(browserName !== "chromium", "Only Chromium reports layout shifts");

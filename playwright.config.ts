@@ -1,4 +1,4 @@
-import { defineConfig, devices } from "@playwright/test";
+import { defineConfig, devices, type LaunchOptions } from "@playwright/test";
 
 const port = 3100;
 
@@ -8,6 +8,12 @@ const browsers = [
   // The engine of Safari.
   { name: "webkit", device: "Desktop Safari" },
 ];
+
+// Lets each browser draw 3D without a graphics card. WebKit does so by itself.
+const software3D: Record<string, LaunchOptions> = {
+  chromium: { args: ["--enable-unsafe-swiftshader"] },
+  firefox: { firefoxUserPrefs: { "webgl.force-enabled": true } },
+};
 
 // Tests run against the production build, so run `npm run build` first.
 export default defineConfig({
@@ -37,9 +43,7 @@ export default defineConfig({
       dependencies: browsers.map((browser) => browser.name),
       use: {
         ...devices[device],
-        // Lets Chromium draw 3D without a graphics card. WebKit on Linux may not start with it.
-        launchOptions:
-          name === "chromium" ? { args: ["--enable-unsafe-swiftshader"] } : {},
+        launchOptions: software3D[name],
       },
     })),
   ],

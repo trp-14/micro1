@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { needsWebGL } from "./helpers/browsers";
 import {
   chapters,
   controls,
@@ -37,7 +38,11 @@ async function expectFlatMap(page: Page) {
   expect(await pinnedTop(page)).toBe(0);
 }
 
-test("the 3D model replaces the flat map and follows the chapters", async ({ page }) => {
+test("the 3D model replaces the flat map and follows the chapters", async ({
+  page,
+  browserName,
+}) => {
+  await needsWebGL(page, browserName);
   await set3D(page, "good");
   const layoutShift = await watchLayoutShift(page);
   await reachScene(page);
@@ -62,7 +67,8 @@ test("the 3D model replaces the flat map and follows the chapters", async ({ pag
   expect(await layoutShift()).toBeLessThan(0.01);
 });
 
-test("nothing is drawn while the story stands still", async ({ page }) => {
+test("nothing is drawn while the story stands still", async ({ page, browserName }) => {
+  await needsWebGL(page, browserName);
   await set3D(page, "good");
   await page.addInitScript(() => {
     const store = window as unknown as { draws: number };
@@ -85,7 +91,9 @@ test("nothing is drawn while the story stands still", async ({ page }) => {
 
 test("leaving the page frees the graphics card, and coming back works", async ({
   page,
+  browserName,
 }) => {
+  await needsWebGL(page, browserName);
   await set3D(page, "good");
   await reachScene(page);
   const context = await canvas(page).evaluateHandle((element) =>
@@ -154,7 +162,9 @@ test("the flat map stays when the 3D model cannot start", async ({ page }) => {
 
 test("the flat map returns when the browser takes the graphics card away", async ({
   page,
+  browserName,
 }) => {
+  await needsWebGL(page, browserName);
   await set3D(page, "good");
   await reachScene(page);
   await canvas(page).evaluate((element) =>
@@ -166,7 +176,11 @@ test("the flat map returns when the browser takes the graphics card away", async
   await expectFlatMap(page);
 });
 
-test("the flat map returns when the 3D model runs slowly", async ({ page }) => {
+test("the flat map returns when the 3D model runs slowly", async ({
+  page,
+  browserName,
+}) => {
+  await needsWebGL(page, browserName);
   await set3D(page, "good");
   await reachScene(page);
   await page.evaluate(() => {

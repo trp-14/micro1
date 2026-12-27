@@ -44,7 +44,8 @@ export async function expectStillVersion(page: Page) {
 /**
  * Tests decide what the browser reports about 3D, because real test computers differ:
  * "good" pretends there is a graphics card, "slow" that there is none, "none" that
- * WebGL is missing.
+ * WebGL is missing. The site first checks a canvas that is not on the page. That check
+ * gets an answer even where the browser has no WebGL, such as Firefox on GitHub.
  */
 export async function set3D(page: Page, quality: "good" | "slow" | "none") {
   await page.addInitScript((wanted) => {
@@ -59,7 +60,9 @@ export async function set3D(page: Page, quality: "good" | "slow" | "none") {
         if (wanted === "slow" && options?.failIfMajorPerformanceCaveat) return null;
         options = { ...options, failIfMajorPerformanceCaveat: false };
       }
-      return Reflect.apply(original, this, [type, options]);
+      const context = Reflect.apply(original, this, [type, options]);
+      const isCheck = type.startsWith("webgl") && !this.isConnected;
+      return context ?? (isCheck ? { getExtension: () => null } : null);
     } as typeof original;
   }, quality);
 }

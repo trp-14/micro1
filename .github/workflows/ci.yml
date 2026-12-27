@@ -49,6 +49,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+      # Lets Firefox draw 3D without a graphics card.
+      - if: ${{ matrix.browser == 'firefox' }}
+        run: sudo apt-get install -y libegl1 libgl1-mesa-dri
       - id: build
         run: npm run build
       - name: Main tests
