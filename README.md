@@ -33,6 +33,8 @@ No settings are needed for development. Before publishing, set `NEXT_PUBLIC_SITE
 
 The browser tests run in Chromium, Firefox and WebKit, the engine of Safari. To use only one, add `-- --project=chromium --no-deps`.
 
+GitHub runs every check on each pull request and each push to `main`. The steps are in `.github/workflows/ci.yml`. When browser tests fail, their report is attached to the run.
+
 ## Folders
 
 - `src/app/[lang]/`: pages, grouped by language

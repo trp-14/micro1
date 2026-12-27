@@ -134,6 +134,8 @@ test("the flat map stays when the 3D code cannot load", async ({ page }) => {
   await reachStory(page);
   await expect.poll(() => blocked).toBeGreaterThan(0);
   await expectFlatMap(page);
+  // Links load more code in the background, which may still be on its way.
+  await page.unrouteAll({ behavior: "ignoreErrors" });
 });
 
 test("the flat map stays when the 3D model cannot start", async ({ page }) => {

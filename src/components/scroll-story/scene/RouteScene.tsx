@@ -10,6 +10,10 @@ import { aimCamera, eyeDistance, placeBoard, placement, viewAt } from "./view";
 /** Frames slower than this, on average over a stretch of scrolling, end the scene. */
 const slowestFrame = 45;
 const framesToJudge = 45;
+/** Very slow frames are judged after this many milliseconds, before there are enough of them. */
+const longestJudging = 3000;
+/** When nobody asks for a frame for this long, the visitor has stopped scrolling. */
+const pause = 250;
 
 export type RouteSceneProps = {
   /** The chapter position from 0 to 3. The scene reads it on every frame. */
@@ -95,7 +99,7 @@ function Model({
   const canvas = useThree((state) => state.gl.domElement);
   const modelRef = useRef<ReturnType<typeof createModel>>(null);
   const isReadyRef = useRef(false);
-  const timingRef = useRef({ previous: 0, total: 0, count: 0 });
+  const timingRef = useRef({ previous: 0, requested: 0, total: 0, count: 0 });
 
   useLayoutEffect(() => {
     const model = createModel();
@@ -109,7 +113,10 @@ function Model({
   }, [scene]);
 
   useEffect(() => {
-    requestFrameRef.current = () => invalidate();
+    requestFrameRef.current = () => {
+      timingRef.current.requested ||= performance.now();
+      invalidate();
+    };
     invalidate();
     return () => {
       requestFrameRef.current = null;
@@ -153,15 +160,17 @@ function Model({
       return;
     }
 
-    // Only frames drawn right after each other count. A pause in scrolling is not slowness.
+    // A pause in scrolling is not slowness, so what counts is when this frame was asked for.
     const now = performance.now();
     const timing = timingRef.current;
-    const elapsed = now - timing.previous;
+    const { previous, requested } = timing;
     timing.previous = now;
-    if (elapsed > 250) return;
-    timing.total += elapsed;
+    timing.requested = 0;
+    if (!requested || requested - previous > pause) return;
+    // The limit keeps one long wait, such as a hidden tab, from deciding alone.
+    timing.total += Math.min(now - previous, pause);
     timing.count++;
-    if (timing.count < framesToJudge) return;
+    if (timing.count < framesToJudge && timing.total < longestJudging) return;
     if (timing.total / timing.count > slowestFrame) onUnusable();
     timing.total = 0;
     timing.count = 0;
