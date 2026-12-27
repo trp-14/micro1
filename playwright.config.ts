@@ -14,7 +14,12 @@ export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  reporter: [["list"], ["html", { open: "never" }]],
+  reporter: [
+    ["list"],
+    ["html", { open: "never" }],
+    // Shows each error on the page of the GitHub run.
+    ...(process.env.CI ? [["github"] as const] : []),
+  ],
   use: {
     baseURL: `http://localhost:${port}`,
     trace: "retain-on-failure",
@@ -30,7 +35,12 @@ export default defineConfig({
       name: `${name}-3d`,
       testMatch: "**/scroll-story-3d.spec.ts",
       dependencies: browsers.map((browser) => browser.name),
-      use: { ...devices[device] },
+      use: {
+        ...devices[device],
+        // Lets Chromium draw 3D without a graphics card. WebKit on Linux may not start with it.
+        launchOptions:
+          name === "chromium" ? { args: ["--enable-unsafe-swiftshader"] } : {},
+      },
     })),
   ],
   webServer: {

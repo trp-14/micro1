@@ -13,10 +13,7 @@ import {
 } from "./helpers/story";
 
 // A small window, because test computers often draw 3D without a graphics card.
-test.use({
-  viewport: { width: 800, height: 600 },
-  launchOptions: { args: ["--enable-unsafe-swiftshader"] },
-});
+test.use({ viewport: { width: 800, height: 600 } });
 
 // One after another, because drawing 3D without a graphics card keeps a computer busy.
 test.describe.configure({ mode: "default" });
