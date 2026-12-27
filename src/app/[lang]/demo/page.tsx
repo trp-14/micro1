@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { DemoRequestPanel } from "@/components/demo/DemoRequestPanel";
 import { Logo } from "@/components/site/Logo";
@@ -10,6 +11,13 @@ import { Panel } from "@/components/ui/Panel";
 import { demoContent } from "@/content/demo";
 import { siteContent } from "@/content/site";
 import { readLanguage } from "@/i18n/readLanguage";
+import { pageMetadata } from "@/lib/pageMetadata";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]/demo">): Promise<Metadata> {
+  return pageMetadata(await readLanguage(params), "demo");
+}
 
 /** Has no menu or footer, so the form is the only thing to do here. */
 export default async function DemoPage({ params }: PageProps<"/[lang]/demo">) {

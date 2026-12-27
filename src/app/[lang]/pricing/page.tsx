@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PriceCalculator } from "@/components/pricing/PriceCalculator";
 import { WorkedInvoice } from "@/components/pricing/WorkedInvoice";
 import { PageShell } from "@/components/site/PageShell";
@@ -10,6 +11,13 @@ import { Section } from "@/components/ui/Section";
 import { pricingContent } from "@/content/pricing";
 import { readLanguage } from "@/i18n/readLanguage";
 import { formatMoney } from "@/lib/format";
+import { pageMetadata } from "@/lib/pageMetadata";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]/pricing">): Promise<Metadata> {
+  return pageMetadata(await readLanguage(params), "pricing");
+}
 
 export default async function PricingPage({ params }: PageProps<"/[lang]/pricing">) {
   const lang = await readLanguage(params);

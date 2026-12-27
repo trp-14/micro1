@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PageShell } from "@/components/site/PageShell";
 import { WeekComparison } from "@/components/story/WeekComparison";
 import { Columns } from "@/components/ui/Columns";
@@ -7,6 +8,13 @@ import { Section } from "@/components/ui/Section";
 import { TextLink } from "@/components/ui/TextLink";
 import { customerStoryContent } from "@/content/customerStory";
 import { readLanguage } from "@/i18n/readLanguage";
+import { pageMetadata } from "@/lib/pageMetadata";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]/customer-story">): Promise<Metadata> {
+  return pageMetadata(await readLanguage(params), "customer-story");
+}
 
 export default async function CustomerStoryPage({
   params,

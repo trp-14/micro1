@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ApprovalPanel } from "@/components/home/ApprovalPanel";
 import { Hero } from "@/components/home/Hero";
 import { OpenQuestions } from "@/components/home/OpenQuestions";
@@ -13,6 +14,13 @@ import { Section } from "@/components/ui/Section";
 import { TextLink } from "@/components/ui/TextLink";
 import { homeContent } from "@/content/home";
 import { readLanguage } from "@/i18n/readLanguage";
+import { pageMetadata } from "@/lib/pageMetadata";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]">): Promise<Metadata> {
+  return pageMetadata(await readLanguage(params), "");
+}
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const lang = await readLanguage(params);

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   ApprovePanel,
   ClosePanel,
@@ -15,6 +16,13 @@ import { Section } from "@/components/ui/Section";
 import { homeContent } from "@/content/home";
 import { productContent } from "@/content/product";
 import { readLanguage } from "@/i18n/readLanguage";
+import { pageMetadata } from "@/lib/pageMetadata";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]/product">): Promise<Metadata> {
+  return pageMetadata(await readLanguage(params), "product");
+}
 
 export default async function ProductPage({ params }: PageProps<"/[lang]/product">) {
   const lang = await readLanguage(params);

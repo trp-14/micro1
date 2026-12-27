@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { customerStoryContent } from "@/content/customerStory";
 import { demoContent } from "@/content/demo";
 import { homeContent } from "@/content/home";
+import { metadataContent } from "@/content/metadata";
 import { pricingContent } from "@/content/pricing";
 import { productContent } from "@/content/product";
 import { siteContent } from "@/content/site";
@@ -27,6 +28,7 @@ describe.each([
   ["pricing", pricingContent],
   ["customer story", customerStoryContent],
   ["demo", demoContent],
+  ["metadata", metadataContent],
 ])("the Indonesian %s text", (_name, content) => {
   const english = listTexts(content.en);
   const indonesian = listTexts(content.id);

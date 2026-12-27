@@ -16,7 +16,7 @@ npm run dev
 
 Open http://localhost:3000. It redirects to `/en`. The Indonesian site is at `/id`.
 
-No settings are needed yet. When they are, copy `.env.example` to `.env.local` and fill in the values there.
+No settings are needed for development. Before publishing, set `NEXT_PUBLIC_SITE_URL` to the site's public address, then build. Search engines and shared links use it. To set it on your computer, copy `.env.example` to `.env.local`.
 
 ## Commands
 
