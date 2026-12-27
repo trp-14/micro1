@@ -14,7 +14,7 @@ npx playwright install chromium
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/en`.
+Open http://localhost:3000. It redirects to `/en`. The Indonesian site is at `/id`.
 
 No settings are needed yet. When they are, copy `.env.example` to `.env.local` and fill in the values there.
 
@@ -34,5 +34,6 @@ No settings are needed yet. When they are, copy `.env.example` to `.env.local` a
 ## Folders
 
 - `src/app/[lang]/`: pages, grouped by language
+- `src/content/`: the text of each page, in every language
 - `src/i18n/`: published languages
 - `tests/e2e/`: browser tests

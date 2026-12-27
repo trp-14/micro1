@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteContent, type MenuPage } from "@/content/site";
-import type { Language } from "@/i18n/languages";
+import { languageNames, languages, type Language } from "@/i18n/languages";
 import { Logo } from "./Logo";
 import { PhoneMenu } from "./PhoneMenu";
 
@@ -28,6 +28,15 @@ export function Header({
     label,
     isCurrent: page === current,
   }));
+  // The same page in every other language.
+  const languageLinks = languages
+    .filter((language) => language !== lang)
+    .map((language) => ({
+      href: current ? `/${language}/${current}` : `/${language}`,
+      label: languageNames[language],
+      isCurrent: false,
+      lang: language,
+    }));
 
   return (
     <header className={`${tones[tone]} on-light`}>
@@ -38,7 +47,7 @@ export function Header({
 
         <nav
           aria-label={content.menuLabel}
-          className="my-[18px] hidden items-center gap-8 text-small font-medium desktop:flex"
+          className="my-[18px] hidden items-center gap-[clamp(1rem,2.4vw,2rem)] text-small whitespace-nowrap font-medium desktop:flex"
         >
           {links.map((link) => (
             <Link
@@ -46,6 +55,17 @@ export function Header({
               href={link.href}
               aria-current={link.isCurrent ? "page" : undefined}
               className={`py-2.5 no-underline hover:text-route-dark ${link.isCurrent ? "shadow-[inset_0_-3px_0_var(--color-route)]" : ""}`}
+            >
+              {link.label}
+            </Link>
+          ))}
+          {languageLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              lang={link.lang}
+              hrefLang={link.lang}
+              className="py-2.5 no-underline hover:text-route-dark"
             >
               {link.label}
             </Link>
@@ -59,6 +79,7 @@ export function Header({
           links={[
             ...links,
             { href: demoHref, label: content.bookDemo, isCurrent: false },
+            ...languageLinks,
           ]}
           label={content.menuLabel}
           openText={content.openMenu}

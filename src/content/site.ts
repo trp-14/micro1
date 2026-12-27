@@ -36,4 +36,21 @@ export const siteContent: Record<Language, SiteContent> = {
     conceptNote: "Arus is a concept project, not a real payment service.",
     credit: "Designed by Teuku Ryan Pahlevi",
   },
+  id: {
+    skipToContent: "Lewati ke konten",
+    homeLabel: "Beranda Arus",
+    backToHome: "Kembali ke beranda",
+    menuLabel: "Utama",
+    openMenu: "Menu",
+    closeMenu: "Tutup",
+    menu: [
+      { page: "product", label: "Produk" },
+      { page: "pricing", label: "Harga" },
+      { page: "customer-story", label: "Kisah pelanggan" },
+    ],
+    bookDemo: "Jadwalkan demo",
+    closingHeading: "Bawa satu invoice asli. Lihat total biayanya dalam 20 menit.",
+    conceptNote: "Arus adalah proyek konsep, bukan layanan pembayaran sungguhan.",
+    credit: "Dirancang oleh Teuku Ryan Pahlevi",
+  },
 };

@@ -8,6 +8,7 @@ describe("languages", () => {
 
   it("accepts a published language and rejects anything else", () => {
     expect(isLanguage("en")).toBe(true);
+    expect(isLanguage("id")).toBe(true);
     expect(isLanguage("fr")).toBe(false);
     expect(isLanguage("")).toBe(false);
   });

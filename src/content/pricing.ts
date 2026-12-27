@@ -70,4 +70,72 @@ const en = {
 
 export type PricingContent = typeof en;
 
-export const pricingContent: Record<Language, PricingContent> = { en };
+const id: PricingContent = {
+  hero: {
+    heading: "Bayar 0,5% per pembayaran, tanpa biaya lain",
+    intro:
+      "Tanpa biaya bulanan, biaya awal, atau jumlah minimum. Jika sebulan tidak ada pembayaran, Anda tidak membayar apa pun.",
+  },
+  calculator: {
+    count: {
+      label: "Pembayaran per bulan",
+      one: "pembayaran",
+      many: "pembayaran",
+      minLabel: "1",
+      maxLabel: "60",
+    },
+    average: {
+      label: "Rata-rata pembayaran",
+      minLabel: "IDR 10 juta",
+      maxLabel: "IDR 1 miliar",
+    },
+    monthlyCost: "Biaya bulanan Anda",
+    totalSent: "Total yang Anda kirim",
+    feePerPayment: "Biaya untuk satu pembayaran rata-rata",
+  },
+  extras: {
+    heading: "Biaya untuk hal lainnya",
+    text: "Inilah biaya tambahan yang bisa muncul belakangan di rekening koran.",
+    tableCaption: "Biaya Arus untuk layanan tambahan",
+    columns: { situation: "Situasi", youPay: "Anda bayar" },
+    situations: [
+      "Menambah anggota tim",
+      "Membatalkan sebelum disetujui",
+      "Mengirim ulang setelah ditolak",
+      "Biaya di bank pemasok Anda",
+      "Mengekspor catatan untuk audit",
+    ],
+  },
+  invoice: {
+    heading: "Satu invoice, dihitung baris demi baris",
+    text: "Anda melihat rincian yang sama sebelum setiap persetujuan. Jika kurs berubah sebelum itu, Anda melihat kurs barunya terlebih dahulu.",
+    note: "Angka contoh untuk situs konsep.",
+    youSend: "Anda kirim",
+    fee: "Biaya Arus, 0,5%",
+    leftToConvert: "Sisa untuk dikonversi",
+    rate: "Kurs untuk CNY 1",
+    supplierGets: "Pemasok terima",
+  },
+  faq: {
+    heading: "Pertanyaan tentang harga",
+    items: [
+      {
+        question: "Apakah ada margin tambahan pada kurs?",
+        answer:
+          "Tidak. Kurs yang Anda lihat adalah kurs yang kami bayar. Biaya 0,5% ditampilkan di barisnya sendiri.",
+      },
+      {
+        question: "Apakah pembayaran besar mendapat biaya lebih rendah?",
+        answer:
+          "Tidak. Persentasenya sama untuk semua jumlah, jadi Anda selalu bisa menghitungnya sendiri.",
+      },
+      {
+        question: "Kapan biayanya diambil?",
+        answer:
+          "Biaya dipotong dari jumlah yang Anda kirim, tepat saat pembayaran disetujui. Tidak ada tagihan terpisah.",
+      },
+    ],
+  },
+};
+
+export const pricingContent: Record<Language, PricingContent> = { en, id };

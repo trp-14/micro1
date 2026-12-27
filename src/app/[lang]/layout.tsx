@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { siteContent } from "@/content/site";
 import { languages } from "@/i18n/languages";
 import { readLanguage } from "@/i18n/readLanguage";
 import { archivo } from "../fonts";
 import "../globals.css";
 
-export const metadata: Metadata = {
-  title: "Arus",
-  description: "Arus is a concept project, not a real payment service.",
-};
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const lang = await readLanguage(params);
+  return { title: "Arus", description: siteContent[lang].conceptNote };
+}
 
 // Only the published languages exist, so every page can be built ahead of time.
 export const dynamicParams = false;

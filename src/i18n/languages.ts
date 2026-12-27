@@ -1,7 +1,13 @@
-/** Languages the site is published in. Indonesian ("id") is added in Step 16. */
-export const languages = ["en"] as const;
+/** Languages the site is published in. */
+export const languages = ["en", "id"] as const;
 
 export type Language = (typeof languages)[number];
+
+/** Each language in its own words, for the link that switches to it. */
+export const languageNames: Record<Language, string> = {
+  en: "English",
+  id: "Indonesia",
+};
 
 export const defaultLanguage: Language = "en";
 

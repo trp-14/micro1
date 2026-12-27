@@ -2,8 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import type { Language } from "@/i18n/languages";
 
-export type MenuLink = { href: string; label: string; isCurrent: boolean };
+export type MenuLink = {
+  href: string;
+  label: string;
+  isCurrent: boolean;
+  /** Set on a link to another language, so its name is pronounced correctly. */
+  lang?: Language;
+};
 
 /**
  * The menu button and the links that open under the header, for phones only.
@@ -63,6 +70,8 @@ export function PhoneMenu({
             <Link
               key={link.href}
               href={link.href}
+              lang={link.lang}
+              hrefLang={link.lang}
               aria-current={link.isCurrent ? "page" : undefined}
               onClick={() => setIsOpen(false)}
               className="border-t border-ink/30 py-3 no-underline -outline-offset-3 hover:text-route-dark"

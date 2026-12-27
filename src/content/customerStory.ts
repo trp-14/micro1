@@ -70,4 +70,72 @@ const en = {
 
 export type CustomerStoryContent = typeof en;
 
-export const customerStoryContent: Record<Language, CustomerStoryContent> = { en };
+const id: CustomerStoryContent = {
+  hero: {
+    heading: "Jumat sore bukan lagi waktu untuk mencocokkan bukti transfer",
+    intro:
+      "Bagaimana importir peralatan kopi di Jakarta dengan 40 karyawan mengubah cara membayar pemasok. Perusahaan dan angkanya fiktif.",
+  },
+  week: {
+    totalAfter: "seminggu untuk pembayaran pemasok",
+    switchLabel: "Bandingkan minggunya",
+    before: "Sebelumnya",
+    withArus: "Dengan Arus",
+    halfHour: "30 menit",
+    oneHour: "1 jam",
+    hours: "jam",
+    days: {
+      monday: {
+        name: "Senin",
+        before: "Mengumpulkan invoice dari email",
+        withArus: "Membuat pembayaran untuk seminggu",
+      },
+      tuesday: {
+        name: "Selasa",
+        before: "Membandingkan kurs bank",
+        withArus: "Tidak ada tugas",
+      },
+      wednesday: {
+        name: "Rabu",
+        before: "Memasukkan transfer di dua portal",
+        withArus: "Menyetujui pembayaran",
+      },
+      thursday: {
+        name: "Kamis",
+        before: "Menjawab pertanyaan pemasok",
+        withArus: "Tidak ada tugas",
+      },
+      friday: {
+        name: "Jumat",
+        before: "Mencocokkan bukti transfer dengan invoice",
+        withArus: "Meninjau dan mengekspor",
+      },
+    },
+  },
+  sections: [
+    {
+      heading: "Setiap pembayaran berujung pada pencarian kecil",
+      paragraphs: [
+        "Perusahaan ini membeli mesin giling, boiler, dan suku cadang dari 12 pemasok di empat negara. Setiap bulan ada sekitar 25 pembayaran ke luar negeri lewat dua portal bank.",
+        "Pemasok bertanya di mana uang mereka. Jawabannya ada di bukti transfer PDF di kotak masuk seseorang, jadi dua orang menghabiskan sebagian besar hari Jumat untuk mencarinya.",
+      ],
+    },
+    {
+      heading: "Mereka mulai dari satu pemasok",
+      paragraphs: [
+        "Manajer keuangan memilih pemasok yang paling sering bertanya. Selama dua minggu, pemasok itu mendapat tautan status, sedangkan yang lain tetap memakai transfer bank.",
+        "Pertanyaan dari pemasok itu berhenti. Sebanyak 11 pemasok lainnya menyusul dalam sebulan berikutnya.",
+      ],
+    },
+    {
+      heading: "Yang tidak diselesaikan Arus",
+      paragraphs: [
+        "Invoice dengan nomor rekening yang salah tetap berdatangan, dan tetap harus ada yang memeriksanya. Arus menandai ketidakcocokan lebih awal, tetapi tidak bisa memperbaiki invoice-nya.",
+        "Minggu pertama juga lebih lambat, karena data setiap pemasok harus dimasukkan dan disetujui satu kali.",
+      ],
+    },
+  ],
+  productLink: "Lihat cara kerja pembayaran di Arus",
+};
+
+export const customerStoryContent: Record<Language, CustomerStoryContent> = { en, id };

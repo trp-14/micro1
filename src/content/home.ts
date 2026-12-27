@@ -147,4 +147,150 @@ const en = {
 
 export type HomeContent = typeof en;
 
-export const homeContent: Record<Language, HomeContent> = { en };
+const id: HomeContent = {
+  hero: {
+    heading: "Ketahui biaya dan waktu tiba sebelum membayar pemasok",
+    intro:
+      "Arus mengirim pembayaran pemasok dari Indonesia ke seluruh Asia. Anda menyetujui satu harga, lalu memantau pembayaran sampai dananya masuk.",
+    bookDemo: "Jadwalkan demo",
+    seePricing: "Lihat harga",
+  },
+  payment: {
+    mapLabel: "Peta rute pembayaran dari Jakarta ke Shenzhen",
+    from: "Jakarta",
+    to: "Shenzhen",
+    sampleLabel: "Contoh pembayaran:",
+    sampleAmount: "IDR 412.500.000",
+    sampleRest: "ke pemasok suku cadang.",
+    sampleHint: "Pilih satu tahap untuk memindahkannya.",
+    replay: "Putar ulang pembayaran",
+    stages: [
+      { name: "Dikirim", time: "09.02", note: "Dua orang sudah menyetujui" },
+      { name: "Kurs dikunci", time: "09.03", note: "CNY 182.417 dipastikan" },
+      { name: "Lolos pemeriksaan", time: "09.20", note: "Data pemasok cocok" },
+      { name: "Diterima", time: "14.10", note: "Dana sudah masuk ke rekening pemasok" },
+    ],
+  },
+  scrollStory: {
+    label: "Ikuti satu pembayaran",
+    chaptersLabel: "Bab",
+    skip: "Lewati cerita ini",
+    chapters: [
+      {
+        status: "Disetujui",
+        heading: "Dua orang menyetujuinya",
+        text: "Pembayaran ini melebihi batas, jadi harus menunggu persetujuan orang kedua.",
+      },
+      {
+        status: "Kurs dikunci",
+        heading: "Kursnya dikunci",
+        text: "CNY 182.417 dipastikan sebelum dana keluar dari rekening.",
+      },
+      {
+        status: "Diperiksa",
+        heading: "Datanya diperiksa",
+        text: "Nama dan nomor rekening pemasok dicocokkan.",
+      },
+      {
+        status: "Diterima",
+        heading: "Pemasok menerima dananya",
+        text: "Dana tiba pukul 14.10, dengan tanda terima untuk kedua pihak.",
+      },
+    ],
+  },
+  questions: {
+    heading: "Tiga pertanyaan yang tidak dijawab transfer bank",
+    items: [
+      {
+        question: "Di mana dananya sekarang?",
+        answer:
+          "Setiap pembayaran punya halaman status langsung. Bagikan tautannya dan pemasok melihat status yang sama dengan Anda, jadi tidak perlu lagi mengirim bukti transfer lewat email.",
+      },
+      {
+        question: "Berapa total biayanya?",
+        answer:
+          "Biaya dan kurs ditampilkan sebelum Anda menyetujui. Jumlah yang diterima pemasok dikunci pada saat yang sama.",
+      },
+      {
+        question: "Ini untuk invoice yang mana?",
+        answer:
+          "Lampirkan invoice saat membuat pembayaran. Berkas, persetujuan, dan tanda terima tersimpan bersama untuk tutup buku.",
+      },
+    ],
+  },
+  price: {
+    heading: "Satu biaya, terlihat sebelum Anda menyetujui",
+    intro:
+      "Arus mengenakan 0,5% dari jumlah yang Anda kirim. Tidak ada biaya bulanan dan pemasok Anda tidak dikenai biaya.",
+    amountLabel: "Anda kirim",
+    minLabel: "IDR 50 juta",
+    maxLabel: "IDR 2 miliar",
+    tableCaption: "Jumlah yang diterima pemasok lewat Arus dan lewat contoh bank",
+    destination: "Ke Shenzhen",
+    arus: "Arus",
+    bank: "Contoh bank",
+    fee: "Biaya",
+    rate: "Per CNY 1",
+    arrives: "Tiba",
+    arusArrives: "Hari yang sama",
+    bankArrives: "2 sampai 4 hari",
+    supplierGets: "Pemasok terima",
+    differenceBefore: "Pemasok Anda menerima",
+    differenceAfter: "lebih banyak.",
+    note: "Angka contoh untuk situs konsep. Kolom bank memakai asumsi biaya tetap dan margin kurs 2%.",
+  },
+  controls: {
+    heading: "Tidak ada yang bisa memindahkan dana sendirian",
+    intro:
+      "Anda menentukan siapa yang boleh membuat, menyetujui, dan melihat pembayaran. Pembayaran di atas batas menunggu persetujuan kedua.",
+    points: [
+      "Atur batas persetujuan per orang atau per tim",
+      "Dapatkan peringatan saat data bank pemasok berubah",
+      "Ekspor setiap tindakan untuk auditor Anda",
+    ],
+    panel: {
+      title: "Pembayaran ke pemasok suku cadang",
+      amount: "IDR 412.500.000",
+      staff: "Staf keuangan",
+      manager: "Manajer keuangan",
+      approved: "Disetujui",
+      waiting: "Menunggu Anda",
+      approve: "Setujui pembayaran",
+      undo: "Batalkan persetujuan",
+    },
+  },
+  story: {
+    heading:
+      "Importir peralatan kopi dengan 40 karyawan berhenti mengejar bukti transfer",
+    text: "Dulu, dua orang menghabiskan Jumat sore untuk mencocokkan bukti transfer dengan invoice. Sekarang setiap pembayaran membawa invoice-nya sendiri, dan pemasok mengecek statusnya sendiri.",
+    note: "Kisah ini fiktif, ditulis untuk menunjukkan cara kerja halaman ini.",
+    link: "Baca kisahnya",
+  },
+  faq: {
+    heading: "Yang pertama ditanyakan tim keuangan",
+    items: [
+      {
+        question: "Apakah pemasok saya perlu akun Arus?",
+        answer:
+          "Tidak. Mereka menerima dana di rekening bank yang biasa dipakai, ditambah tautan untuk memantau pembayaran.",
+      },
+      {
+        question: "Berapa lama kurs dikunci?",
+        answer:
+          "Kurs dikunci selama 30 menit setelah Anda membuat pembayaran. Jika persetujuan lebih lama dari itu, Anda melihat kurs baru sebelum dana dikirim.",
+      },
+      {
+        question: "Bagaimana jika pembayaran ditolak?",
+        answer:
+          "Anda melihat alasannya dan apa yang perlu diperbaiki, biasanya nomor rekening yang salah ketik. Perbaiki lalu kirim lagi tanpa membayar biaya kedua kali.",
+      },
+      {
+        question: "Bisakah saya membayar banyak pemasok sekaligus?",
+        answer:
+          "Bisa. Unggah spreadsheet, periksa total biayanya, lalu setujui semuanya sekaligus atau keluarkan pembayaran tertentu.",
+      },
+    ],
+  },
+};
+
+export const homeContent: Record<Language, HomeContent> = { en, id };
